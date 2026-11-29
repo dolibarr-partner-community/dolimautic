@@ -1,0 +1,39 @@
+# Wiki du projet cloné localement (convention opendsi:wiki)
+/.opendsi/
+# Captures des sondes de l'API Mautic
+/test/probes/out/
+
+# Generated binaries
+/build/*.zip
+/bin/*.zip
+
+# Doxygen generated documentation
+/build/doxygen/doxygen_warnings.log
+/doc/code/doxygen
+
+# Composer managed dependencies
+/vendor
+/dev/bin
+
+# PHPdocumentor generated files
+/build/phpdoc
+/doc/code/phpdoc
+
+# Sphinx generated files
+/doc/user/build
+/.settings/
+/.buildpath
+/.project
+
+# Playwright
+test/playwright/.auth/*
+test/playwright/.env
+test/playwright/node_modules
+test/playwright/test-results
+test/playwright/playwright-report
+
+
+# Other
+*.back
+/.editorconfig
+/.gitattributes

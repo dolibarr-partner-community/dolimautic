@@ -1,0 +1,6 @@
+{
+    "dlb_min_version": "22",
+    "dlb_max_version": "22",
+    "php_min_version": "8.2",
+    "php_max_version": "8.4"
+}

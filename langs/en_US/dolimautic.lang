@@ -1,0 +1,149 @@
+# Copyright (C) 2025 T. Negre <tnegre@opendsi.fr>
+# Copyright (C) 2026 Open-DSI <info@open-dsi.fr>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ModuleDolimauticName = Dolimautic
+ModuleDolimauticDesc = Contacts synchronisation with Mautic
+DolimauticSetup = Dolimautic setup
+Permission16316001 = Launch the Mautic synchronisation and manage the mappings
+Permission16316002 = Read the Mautic control list
+
+# Setup
+DolimauticConnection = Connection to Mautic
+DolimauticMauticUrl = Mautic address
+DolimauticMauticUrlHelp = https address of Mautic, without /api
+DolimauticClientId = OAuth2 client ID (public key)
+DolimauticClientIdHelp = Mautic → Settings → API Credentials → OAuth 2
+DolimauticClientSecret = OAuth2 client secret (secret key)
+DolimauticSecretStored = Secret stored: leave empty to keep it
+DolimauticSecretNone = No secret stored
+DolimauticSyncSettings = Synchronisation
+DolimauticIncludeSubcategories = Include contacts of sub-categories
+DolimauticIncludeSubcategoriesHelp = Yes: a contact filed in a sub-category of a category mapped to a segment is also sent to that segment (e.g. with « Salon > 2026 » mapped to segment « 2026_Inscrits », a contact of « Salon > 2026 > Visiteur 2026 » is sent to it). No: only contacts filed directly in the mapped category are sent.
+DolimauticFields = Fields sent (the email address is always sent)
+DolimauticBatchSize = Batch size
+DolimauticImportEnabled = Create in Dolibarr the contacts created in Mautic
+DolimauticImportFrom = Start date for Mautic creations
+DolimauticErrorUrl = The Mautic address must be a valid https address
+DolimauticErrorBatchSize = The batch size is a number between %s and %s
+DolimauticErrorImportFrom = The start date is required when importing creations is enabled
+DolimauticTestConnection = Test the connection
+DolimauticConnectionOk = Connection to Mautic successful
+DolimauticSyncPage = Mautic synchronisation
+DolimauticSyncPageHelp = Runs a full pass: unsubscriptions, sending contacts, deleted contacts, Mautic creations.
+DolimauticSyncNow = Synchronise now
+DolimauticSyncDone = Synchronisation finished
+DolimauticSyncFailed = The synchronisation could not complete
+DolimauticAlreadyRunning = Already running
+DolimauticErrorLockLost = The synchronisation was interrupted: lock lost
+DolimauticErrorUnknownStep = Unknown synchronisation step
+DolimauticErrorMauticUnreachable = Mautic unreachable: check that it is running and its address in the setup. Nothing was marked as sent.
+DolimauticErrorMauticRefused = Mautic refused the connection: check the credentials in the setup. Nothing was marked as sent.
+DolimauticErrorSequence = Unexpected synchronisation step: request refused
+DolimauticErrorDatabase = Database error during the synchronisation, see the log
+DolimauticStepstart = Connecting to Mautic
+DolimauticStepdnc = Reading unsubscriptions
+DolimauticSteppush = Sending contacts
+DolimauticSteporphans = Deleted contacts
+DolimauticStepimport = Contacts created in Mautic
+DolimauticStepfinish = End
+DolimauticStatprocessed = Contacts examined
+DolimauticStatcreated = Created in Mautic
+DolimauticStatupdated = Updated in Mautic
+DolimauticStatunchanged = Unchanged
+DolimauticStatignored = Ignored
+DolimauticStaterrors = In error
+DolimauticStatseg_added = Segment additions
+DolimauticStatseg_removed = Segment removals
+DolimauticStatdnc_in = Unsubscriptions received
+DolimauticStatdnc_out = "Do not contact" sent
+DolimauticStatimported = Contacts created from Mautic
+DolimauticStatlinked = Contacts linked
+DolimauticStatorphans = Tracking of deleted contacts
+
+# Segments
+DolimauticSyncTab = Synchronisation
+DolimauticMappingsPage = Mappings
+DolimauticMappings = Mapping of categories and segments
+DolimauticCategory = Contact category
+DolimauticSegment = Mautic segment
+DolimauticAddMapping = Map
+DolimauticMappingExists = This mapping already exists
+DolimauticMappingAdded = Mapping saved
+DolimauticMappingDeleted = Mapping deleted
+DolimauticSegmentMissing = Segment not found in Mautic: mapping ignored until fixed
+DolimauticCategoryMissing = Category deleted
+DolimauticDeleteMapping = Delete the mapping
+DolimauticConfirmDeleteMapping = Delete this mapping? At the next pass, the contacts the module added to this segment leave it, except those another mapping keeps there; members present before the module stay.
+DolimauticNoMapping = No mapping
+DolimauticSegmentsUnavailable = Segment list unavailable: %s
+
+# Control list and card
+DolimauticControlList = Mautic control
+DolimauticReason = Reason
+DolimauticRetry = Retry
+DolimauticRetryQueued = The contact will be sent again at the next pass
+DolimauticStatus0 = To send
+DolimauticStatus1 = Synchronised
+DolimauticStatus2 = Ignored
+DolimauticStatus9 = In error
+DolimauticReasonInactive = Contact disabled
+DolimauticReasonNoAddress = No email address
+DolimauticReasonNoEmail = Do not send emails
+DolimauticReasonNoMappedCategory = Outside the mapped categories
+DolimauticReasonDuplicateEmail = Duplicate address
+DolimauticReasonSegmentFailed = Segment join or leave refused by Mautic: retried at the next pass
+DolimauticCardLabel = Mautic
+DolimauticLastSync = last sent on %s
+DolimauticOpenInMautic = View in Mautic
+DolimauticNotTracked = Not synchronised
+DolimauticOriginCategory = Mautic origin
+
+# Scheduled job
+DolimauticCronSync = Mautic synchronisation
+DolimauticCronSyncComment = Synchronises contacts with Mautic in both directions
+
+# Setup (T7 additions)
+DolimauticOriginCategoryHelp = Category of the contacts created from Mautic. Empty: created automatically at the first import.
+DolimauticErrorOriginCategory = The chosen "Mautic origin" category does not exist
+DolimauticErrorNotConfigured = Module not configured: enter the Mautic address, client id and secret in the setup, then save
+DolimauticSegmentsCause = Mautic does not answer, refuses access or its address is wrong: check the address and credentials in the Settings tab
+
+# Final review fixes
+Module163160Name = Dolimautic
+DolimauticErrorAddressRefused = Mautic address refused (scheme not allowed, private or reserved address): check the address in the setup. Nothing was marked as sent.
+DolimauticErrorMauticAnswer = This address does not answer as the Mautic API: check the address in the setup and that the API is enabled in Mautic. Nothing was marked as sent.
+DolimauticErrorActivationSql = Dolimautic: the module tables could not be created, see the Dolibarr log
+DolimauticReasonImportRefused = Contact created in Mautic that Dolibarr refuses to create: fix it in Mautic, then move the import date back to take it again
+DolimauticReasonMauticNoContact = Mautic did not return the contact sent: sent again at the next pass
+DolimauticReasonMauticHttp = Mautic refused the contact without a reason: sent again at the next pass
+DolimauticReasonMauticText = Refused by Mautic (original text): "%s"
+DolimauticMauticContact = Mautic contact no. %s
+DolimauticUrlChangeTitle = Mautic address change
+DolimauticUrlChangeQuestion = The Mautic address changes. Is it the same Mautic or another instance?
+DolimauticUrlChangeSameInstance = Same Mautic (new address)
+DolimauticUrlChangeSameInstanceHelp = Switch to https, new domain name: the tracking of contacts and segments is kept, only the connection is renewed.
+DolimauticUrlChangeNewInstance = Another Mautic instance
+DolimauticUrlChangeNewInstanceHelp = The tracking of every contact is reset: at the next pass, each contact is linked by its email to the contact of the new instance, and the segment mappings must be checked in the Segments tab. Contacts already members of a segment in the new instance will be considered as members before the module: the module will never remove them.
+DolimauticSameInstanceKept = Mautic address changed, same instance: tracking of contacts and segments kept.
+DolimauticErrorUrlChangeNotConfirmed = Change of Mautic address not confirmed (same Mautic or another instance): nothing was saved
+DolimauticInstanceReset = Mautic address changed: contact tracking reset, the next pass links contacts by their email. Check the mappings in the Segments tab.
+DolimauticSegmentRecheck = Mautic address changed: this segment number does not have the same name in the new instance, mapping ignored; delete it and create it again
+# Independent review fixes (13/10/2026)
+DolimauticErrorMauticRefusedCode = Mautic refused the connection (HTTP code %s): check the credentials in the setup. Nothing was marked as sent.
+DolimauticErrorMauticUnreachableCode = Mautic unreachable (HTTP code %s): check that it is running and its address in the setup. Nothing was marked as sent.
+DolimauticErrorMauticAnswerCode = This address does not answer as the Mautic API (HTTP code %s): check the address in the setup and that the API is enabled in Mautic. Nothing was marked as sent.
+DolimauticReasonMembershipUnread = Mautic answered with an error when reading the segments of the contact: no segment changed, retried at the next pass
+DolimauticStatus3 = Deleted in Dolibarr

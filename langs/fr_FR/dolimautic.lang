@@ -1,0 +1,149 @@
+# Copyright (C) 2025 T. Negre <tnegre@easya.solutions>
+# Copyright (C) 2026 Open-DSI <info@open-dsi.fr>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ModuleDolimauticName = Dolimautic
+ModuleDolimauticDesc = Synchronisation des contacts avec Mautic
+DolimauticSetup = Configuration de Dolimautic
+Permission16316001 = Lancer la synchronisation Mautic et gérer les correspondances
+Permission16316002 = Consulter la liste de contrôle Mautic
+
+# Réglage
+DolimauticConnection = Connexion à Mautic
+DolimauticMauticUrl = Adresse de Mautic
+DolimauticMauticUrlHelp = Adresse https du Mautic, sans /api
+DolimauticClientId = Identifiant client OAuth2 (clé publique)
+DolimauticClientIdHelp = Mautic → Réglages → Identifiants API → OAuth 2
+DolimauticClientSecret = Secret client OAuth2 (clé secrète)
+DolimauticSecretStored = Secret enregistré : laisser vide pour le garder
+DolimauticSecretNone = Aucun secret enregistré
+DolimauticSyncSettings = Synchronisation
+DolimauticIncludeSubcategories = Inclure les contacts des sous-catégories
+DolimauticIncludeSubcategoriesHelp = Oui : un contact rangé dans une sous-catégorie d'une catégorie associée à un segment est aussi envoyé dans ce segment (ex. avec « Salon > 2026 » associée au segment « 2026_Inscrits », un contact de « Salon > 2026 > Visiteur 2026 » y est envoyé). Non : seuls les contacts rangés directement dans la catégorie associée sont envoyés.
+DolimauticFields = Champs envoyés (l'adresse mail l'est toujours)
+DolimauticBatchSize = Taille des paquets
+DolimauticImportEnabled = Créer dans Dolibarr les contacts créés dans Mautic
+DolimauticImportFrom = Date de reprise des créations Mautic
+DolimauticErrorUrl = L'adresse de Mautic doit être une adresse https valide
+DolimauticErrorBatchSize = La taille des paquets est un nombre entre %s et %s
+DolimauticErrorImportFrom = La date de reprise est obligatoire quand la remontée des créations est activée
+DolimauticTestConnection = Tester la connexion
+DolimauticConnectionOk = Connexion à Mautic réussie
+DolimauticSyncPage = Synchronisation Mautic
+DolimauticSyncPageHelp = Lance un passage complet : désabonnements, envoi des contacts, contacts supprimés, créations Mautic.
+DolimauticSyncNow = Synchroniser maintenant
+DolimauticSyncDone = Synchronisation terminée
+DolimauticSyncFailed = La synchronisation n'a pas pu aller au bout
+DolimauticAlreadyRunning = Synchronisation déjà en cours
+DolimauticErrorLockLost = La synchronisation a été interrompue : verrou perdu
+DolimauticErrorUnknownStep = Étape de synchronisation inconnue
+DolimauticErrorMauticUnreachable = Mautic injoignable : vérifier qu'il est démarré et son adresse dans le réglage. Rien n'a été marqué envoyé.
+DolimauticErrorMauticRefused = Mautic a refusé la connexion : vérifier les identifiants dans le réglage. Rien n'a été marqué envoyé.
+DolimauticErrorSequence = Étape de synchronisation inattendue : demande refusée
+DolimauticErrorDatabase = Erreur de base de données pendant la synchronisation, voir le journal
+DolimauticStepstart = Connexion à Mautic
+DolimauticStepdnc = Lecture des désabonnements
+DolimauticSteppush = Envoi des contacts
+DolimauticSteporphans = Contacts supprimés
+DolimauticStepimport = Contacts créés dans Mautic
+DolimauticStepfinish = Fin
+DolimauticStatprocessed = Contacts examinés
+DolimauticStatcreated = Créés dans Mautic
+DolimauticStatupdated = Mis à jour dans Mautic
+DolimauticStatunchanged = Inchangés
+DolimauticStatignored = Ignorés
+DolimauticStaterrors = En erreur
+DolimauticStatseg_added = Ajouts aux segments
+DolimauticStatseg_removed = Retraits des segments
+DolimauticStatdnc_in = Désabonnements reçus
+DolimauticStatdnc_out = « Ne plus contacter » envoyés
+DolimauticStatimported = Contacts créés depuis Mautic
+DolimauticStatlinked = Contacts rattachés
+DolimauticStatorphans = Suivis de contacts supprimés
+
+# Segments
+DolimauticSyncTab = Synchronisation
+DolimauticMappingsPage = Correspondances
+DolimauticMappings = Correspondance des catégories et des segments
+DolimauticCategory = Catégorie de contacts
+DolimauticSegment = Segment Mautic
+DolimauticAddMapping = Associer
+DolimauticMappingExists = Cette association existe déjà
+DolimauticMappingAdded = Association enregistrée
+DolimauticMappingDeleted = Association supprimée
+DolimauticSegmentMissing = Segment introuvable dans Mautic : association ignorée jusqu'à correction
+DolimauticCategoryMissing = Catégorie supprimée
+DolimauticDeleteMapping = Supprimer l'association
+DolimauticConfirmDeleteMapping = Supprimer cette association ? Au prochain passage, les contacts que le module a ajoutés à ce segment en sont retirés, sauf ceux qu'une autre association y garde ; les membres présents avant le module restent.
+DolimauticNoMapping = Aucune association
+DolimauticSegmentsUnavailable = Liste des segments indisponible : %s
+
+# Liste de contrôle et fiche
+DolimauticControlList = Contrôle Mautic
+DolimauticReason = Motif
+DolimauticRetry = Réessayer
+DolimauticRetryQueued = Le contact sera renvoyé au prochain passage
+DolimauticStatus0 = À envoyer
+DolimauticStatus1 = Synchronisé
+DolimauticStatus2 = Ignoré
+DolimauticStatus9 = En erreur
+DolimauticReasonInactive = Contact désactivé
+DolimauticReasonNoAddress = Sans adresse mail
+DolimauticReasonNoEmail = Ne plus envoyer de courriel
+DolimauticReasonNoMappedCategory = Hors des catégories associées
+DolimauticReasonDuplicateEmail = Adresse en doublon
+DolimauticReasonSegmentFailed = Ajout ou retrait d'un segment refusé par Mautic : réessayé au prochain passage
+DolimauticCardLabel = Mautic
+DolimauticLastSync = dernier envoi le %s
+DolimauticOpenInMautic = Voir dans Mautic
+DolimauticNotTracked = Non synchronisé
+DolimauticOriginCategory = Origine Mautic
+
+# Tâche planifiée
+DolimauticCronSync = Synchronisation Mautic
+DolimauticCronSyncComment = Synchronise les contacts avec Mautic dans les deux sens
+
+# Réglage (compléments T7)
+DolimauticOriginCategoryHelp = Catégorie des contacts créés depuis Mautic. Vide : créée automatiquement à la première reprise.
+DolimauticErrorOriginCategory = La catégorie « Origine Mautic » choisie n'existe pas
+DolimauticErrorNotConfigured = Module non configuré : renseigner l'adresse, l'identifiant et le secret de Mautic dans le réglage, puis enregistrer
+DolimauticSegmentsCause = Mautic ne répond pas, refuse l'accès ou l'adresse est erronée : vérifier l'adresse et les identifiants dans l'onglet Paramètres
+
+# Corrections de la relecture finale
+Module163160Name = Dolimautic
+DolimauticErrorAddressRefused = Adresse de Mautic refusée (schéma non autorisé, adresse privée ou réservée) : vérifier l'adresse dans le réglage. Rien n'a été marqué envoyé.
+DolimauticErrorMauticAnswer = Cette adresse ne répond pas comme l'API de Mautic : vérifier l'adresse dans le réglage et que l'API est activée dans Mautic. Rien n'a été marqué envoyé.
+DolimauticErrorActivationSql = Dolimautic : les tables du module n'ont pas pu être créées, voir le journal Dolibarr
+DolimauticReasonImportRefused = Contact créé dans Mautic que Dolibarr refuse de créer : corriger la fiche dans Mautic, puis reculer la date de reprise pour le reprendre
+DolimauticReasonMauticNoContact = Mautic n'a pas renvoyé le contact envoyé : renvoyé au prochain passage
+DolimauticReasonMauticHttp = Mautic a refusé le contact sans en donner la raison : renvoyé au prochain passage
+DolimauticReasonMauticText = Refus de Mautic (texte d'origine) : « %s »
+DolimauticMauticContact = Contact Mautic n° %s
+DolimauticUrlChangeTitle = Changement d'adresse de Mautic
+DolimauticUrlChangeQuestion = L'adresse de Mautic change. S'agit-il du même Mautic ou d'une autre instance ?
+DolimauticUrlChangeSameInstance = Même Mautic (nouvelle adresse)
+DolimauticUrlChangeSameInstanceHelp = Passage en https, nouveau nom de domaine : le suivi des contacts et des segments est conservé, seule la connexion est renouvelée.
+DolimauticUrlChangeNewInstance = Autre instance Mautic
+DolimauticUrlChangeNewInstanceHelp = Le suivi de tous les contacts est remis à zéro : au prochain passage, chaque contact sera rattaché par son adresse mail au contact de la nouvelle instance, et les associations de segments seront à vérifier dans l'onglet Segments. Les contacts déjà membres d'un segment dans la nouvelle instance seront considérés comme y étant avant le module : le module ne les en retirera jamais.
+DolimauticSameInstanceKept = Adresse de Mautic changée, même instance : suivi des contacts et des segments conservé.
+DolimauticErrorUrlChangeNotConfirmed = Changement d'adresse de Mautic non confirmé (même Mautic ou autre instance) : rien n'a été enregistré
+DolimauticInstanceReset = Adresse de Mautic changée : suivi des contacts remis à zéro, le prochain passage les rattachera par leur adresse. Vérifier les associations dans l'onglet Segments.
+DolimauticSegmentRecheck = Adresse de Mautic changée : ce numéro de segment ne porte pas le même nom dans la nouvelle instance, association ignorée ; la supprimer puis la refaire
+# Independent review fixes (13/10/2026)
+DolimauticErrorMauticRefusedCode = Mautic a refusé la connexion (code HTTP %s) : vérifier les identifiants dans le réglage. Rien n'a été marqué envoyé.
+DolimauticErrorMauticUnreachableCode = Mautic injoignable (code HTTP %s) : vérifier qu'il est démarré et son adresse dans le réglage. Rien n'a été marqué envoyé.
+DolimauticErrorMauticAnswerCode = Cette adresse ne répond pas comme l'API de Mautic (code HTTP %s) : vérifier l'adresse dans le réglage et que l'API est activée dans Mautic. Rien n'a été marqué envoyé.
+DolimauticReasonMembershipUnread = Mautic a répondu en erreur à la lecture des segments du contact : aucun segment modifié, réessayé au prochain passage
+DolimauticStatus3 = Supprimé dans Dolibarr
